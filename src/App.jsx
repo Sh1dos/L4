@@ -1,21 +1,36 @@
 import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import './App.css'
 import Header from './project/Header'
 import Footer from './project/Footer'
-import Content from './project/Content'
+import { Provider, useTheme } from './context/Context' 
 
-function App() {
-  const [currentLab, setCurrentLab] = useState(1)
-  const [count, setCount] = useState(0)
+import Lab1 from './pages/Lab1'
+import Lab2 from './pages/Lab2'
+
+function AppContent() {
+  const { isDark } = useTheme()
 
   return (
-    <div className="app">
-      <Header onLabSelect={setCurrentLab} currentLab={currentLab}/>
+    <div className={`app ${isDark ? 'dark' : 'light'}`}>
+      <Header />
       <div className="content-area">
-        <Content currentLab={currentLab} count={count} setCount={setCount}/>
-      </div> 
-      <Footer/>
+        <Routes>
+          <Route path="/lab1" element={<Lab1 />} />
+          <Route path="/lab2" element={<Lab2 />} />
+          <Route path="/" element={<Lab1 />} />
+        </Routes>
+      </div>
+      <Footer />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Provider>
+      <AppContent />
+    </Provider>
   )
 }
 
